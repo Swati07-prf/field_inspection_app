@@ -117,6 +117,24 @@ Set `VITE_API_BASE_URL` in `frontend\.env.local` if the API is not at
 `http://localhost:8000`, and include the frontend origin in backend
 `CORS_ORIGINS`.
 
+## Deploy to Vercel
+
+The root `vercel.json` configures separate Vercel Services for the Vite
+frontend and FastAPI backend. Vercel Services are currently in beta. Add these
+environment variables to the Vercel project for the environments you deploy:
+
+- `DATABASE_URL`: the Neon PostgreSQL connection string, kept server-side.
+- `JWT_SECRET_KEY`: a unique secret with at least 32 characters.
+- `APP_ENV`: `production`.
+- `VITE_API_BASE_URL`: `/` so the frontend calls the API on the same deployment
+  origin.
+
+The Neon database has to be migrated before the backend is deployed. Run
+`alembic upgrade head` from the backend environment with `DATABASE_URL` set.
+The current attachment implementation writes to local disk; Vercel function
+storage is not durable, so configure persistent object storage before relying
+on uploaded attachments in a deployed environment.
+
 ## Roles and inspection workflow
 
 1. Sign in as the provisioned supervisor and create staff accounts, sites,
