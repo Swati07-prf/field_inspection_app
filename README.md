@@ -126,8 +126,9 @@ environment variables to the Vercel project for the environments you deploy:
 - `DATABASE_URL`: the Neon PostgreSQL connection string, kept server-side.
 - `JWT_SECRET_KEY`: a unique secret with at least 32 characters.
 - `APP_ENV`: `production`.
-- `VITE_API_BASE_URL`: `/` so the frontend calls the API on the same deployment
-  origin.
+
+The frontend build command in `vercel.json` sets `VITE_API_BASE_URL=/`, so API
+requests use the same deployment origin instead of pointing at localhost.
 
 The Neon database has to be migrated before the backend is deployed. Run
 `alembic upgrade head` from the backend environment with `DATABASE_URL` set.
